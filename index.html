@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Teddy — Your AI Companion</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#faf7f2;--warm:#f2ebe0;--sand:#e8dccb;--brown:#8b6f47;--brown-dark:#5c4a2a;--text:#2a1f0e;--text-muted:#7a6a52;--teddy:#c4855a;--teddy-light:#e8a87c;--teddy-pale:#fdf0e8;--green:#5a7a5c;--shadow:rgba(90,60,20,0.10);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--cream);color:var(--text);font-family:'DM Sans','Helvetica Neue',sans-serif;overflow-x:hidden;line-height:1.6;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.5;}
+nav{position:fixed;top:0;left:0;right:0;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;z-index:100;background:rgba(250,247,242,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand);}
+.nav-logo{font-family:'Lora',serif;font-size:1.2rem;font-weight:700;color:var(--brown-dark);display:flex;align-items:center;gap:7px;}
+.nav-cta{background:var(--teddy);color:#fff;border:none;padding:9px 20px;border-radius:100px;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .25s;text-decoration:none;}
+.nav-cta:hover{background:var(--brown-dark);}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 24px 80px;position:relative;overflow:hidden;}
+.blob1{position:absolute;width:500px;height:500px;border-radius:60% 40% 70% 30%/50% 60% 40% 50%;background:radial-gradient(ellipse,rgba(196,133,90,.13) 0%,transparent 70%);top:-8%;right:-8%;animation:morph1 12s ease-in-out infinite;pointer-events:none;}
+.blob2{position:absolute;width:350px;height:350px;border-radius:40% 60% 30% 70%/60% 40% 70% 30%;background:radial-gradient(ellipse,rgba(90,122,92,.08) 0%,transparent 70%);bottom:4%;left:-4%;animation:morph2 15s ease-in-out infinite;pointer-events:none;}
+@keyframes morph1{0%,100%{border-radius:60% 40% 70% 30%/50% 60% 40% 50%;transform:scale(1);}50%{border-radius:40% 60% 30% 70%/60% 30% 70% 40%;transform:scale(1.05);}}
+@keyframes morph2{0%,100%{border-radius:40% 60% 30% 70%/60% 40% 70% 30%;transform:scale(1);}50%{border-radius:60% 40% 60% 40%/40% 60% 30% 70%;transform:scale(1.08);}}
+.hero-inner{position:relative;z-index:1;max-width:700px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--teddy-pale);border:1px solid rgba(196,133,90,.25);border-radius:100px;padding:5px 15px;font-size:.72rem;font-weight:500;color:var(--teddy);letter-spacing:.05em;text-transform:uppercase;margin-bottom:1.8rem;opacity:0;animation:riseUp .8s forwards .1s;}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--teddy);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.5);}}
+.hero-bear{font-size:4.5rem;margin-bottom:1rem;display:block;opacity:0;animation:riseUp .8s forwards .2s;}
+.hero-headline{font-family:'Lora',serif;font-size:clamp(1.9rem,4vw,3.2rem);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:var(--brown-dark);margin-bottom:1.3rem;opacity:0;animation:riseUp .9s forwards .3s;}
+.hero-headline em{font-style:italic;color:var(--teddy);}
+.hero-sub{font-size:clamp(.9rem,1.2vw,1.05rem);font-weight:300;color:var(--text-muted);max-width:520px;margin:0 auto 2.8rem;line-height:1.75;opacity:0;animation:riseUp .9s forwards .45s;}
+.waitlist-card{background:#fff;border:1px solid var(--sand);border-radius:22px;padding:32px 36px;max-width:480px;margin:0 auto;box-shadow:0 4px 36px var(--shadow);opacity:0;animation:riseUp 1s forwards .6s;}
+.waitlist-label{font-family:'Lora',serif;font-size:1.05rem;font-weight:600;color:var(--brown-dark);margin-bottom:.4rem;}
+.waitlist-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:1.2rem;}
+.form-row{display:flex;gap:9px;flex-wrap:wrap;}
+.form-input{flex:1;min-width:170px;background:var(--cream);border:1.5px solid var(--sand);border-radius:11px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;}
+.form-input:focus{border-color:var(--teddy);box-shadow:0 0 0 3px rgba(196,133,90,.12);}
+.form-input::placeholder{color:var(--text-muted);opacity:.7;}
+.form-btn{background:var(--teddy);color:#fff;border:none;border-radius:11px;padding:12px 20px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .25s;}
+.form-btn:hover{background:var(--brown-dark);transform:translateY(-1px);}
+.form-success{display:none;text-align:center;padding:14px;color:var(--green);font-weight:500;font-family:'Lora',serif;font-style:italic;}
+.wave{width:100%;overflow:hidden;line-height:0;}
+.wave svg{display:block;width:100%;}
+.what-section{background:var(--warm);padding:80px 32px;}
+.what-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.section-tag{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:9px;}
+.section-tag::before{content:'';display:block;width:22px;height:1.5px;background:var(--brown);}
+.what-title{font-family:'Lora',serif;font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700;line-height:1.22;letter-spacing:-.02em;color:var(--brown-dark);margin-bottom:1.5rem;}
+.what-title em{font-style:italic;color:var(--teddy);}
+.what-paras p{font-size:.93rem;color:var(--text-muted);line-height:1.85;margin-bottom:.95rem;}
+.what-paras p strong{color:var(--brown-dark);font-weight:500;}
+.feature-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:1.6rem;}
+.pill{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--sand);border-radius:100px;padding:7px 14px;font-size:.77rem;font-weight:500;color:var(--brown-dark);box-shadow:0 2px 8px var(--shadow);}
+.chat-mockup{background:#fff;border-radius:22px;padding:24px;box-shadow:0 8px 44px var(--shadow);border:1px solid var(--sand);}
+.chat-header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--sand);margin-bottom:16px;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:var(--teddy-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.chat-name{font-weight:600;font-size:.88rem;color:var(--brown-dark);}
+.chat-status{font-size:.7rem;color:var(--green);}
+.chat-status::before{content:'●';margin-right:4px;font-size:.45rem;}
+.chat-msgs{display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:85%;padding:11px 15px;border-radius:17px;font-size:.82rem;line-height:1.55;}
+.msg.teddy{background:var(--teddy-pale);color:var(--brown-dark);border-bottom-left-radius:4px;align-self:flex-start;}
+.msg.user{background:var(--teddy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
+.msg-time{font-size:.62rem;color:var(--text-muted);align-self:flex-start;}
+.msg-time.r{align-self:flex-end;}
+.typing{display:flex;gap:4px;align-items:center;padding:11px 15px;background:var(--teddy-pale);border-radius:17px;border-bottom-left-radius:4px;align-self:flex-start;}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--teddy);opacity:.4;animation:tdot 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-4px);}}
+.closing{background:var(--brown-dark);padding:100px 32px;text-align:center;position:relative;overflow:hidden;}
+.closing::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(196,133,90,.2),transparent);}
+.closing-inner{position:relative;z-index:1;max-width:620px;margin:0 auto;}
+.closing-bear{font-size:3.5rem;display:block;margin-bottom:1.4rem;}
+.closing-title{font-family:'Lora',serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;line-height:1.22;letter-spacing:-.02em;color:#fff;margin-bottom:1.1rem;}
+.closing-title em{font-style:italic;color:var(--teddy-light);}
+.closing-sub{font-size:.93rem;color:rgba(255,255,255,.6);margin-bottom:2.4rem;line-height:1.75;}
+.closing-btn{display:inline-flex;align-items:center;gap:9px;background:var(--teddy);color:#fff;border:none;padding:15px 36px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;cursor:pointer;transition:all .3s;text-decoration:none;}
+.closing-btn:hover{background:#fff;color:var(--brown-dark);transform:translateY(-2px);}
+footer{background:#fff;padding:24px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--sand);}
+.footer-logo{font-family:'Lora',serif;font-size:.95rem;font-weight:700;color:var(--brown-dark);}
+.footer-note{font-size:.7rem;color:var(--text-muted);}
+.footer-note a{color:var(--teddy);text-decoration:none;}
+@keyframes riseUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+@media(max-width:700px){.what-inner{grid-template-columns:1fr;}.nav-cta{display:none;}.form-row{flex-direction:column;}}
+@media(min-width:1800px){html{font-size:18px;}}
+</style>
+</head>
+<body>
+<div class="blob1"></div>
+<div class="blob2"></div>
+<nav>
+  <div class="nav-logo">🧸 Teddy</div>
+  <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+</nav>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="bdot"></div> Coming Soon</div>
+    <span class="hero-bear">🧸</span>
+    <h1 class="hero-headline">You don't always need a therapist.<br/>Sometimes you just need <em>Teddy.</em></h1>
+    <p class="hero-sub">Teddy is an AI companion that listens, understands your stress, and checks in on you — like a friend who actually pays attention.</p>
+    <div class="waitlist-card" id="waitlist">
+      <div class="waitlist-label">Teddy is almost here.</div>
+      <div class="waitlist-sub">Join the waitlist and be first to experience it.</div>
+      <div class="form-row">
+        <input type="email" class="form-input" id="emailInput" placeholder="Your email address"/>
+        <button class="form-btn" onclick="handleWaitlist()">🧸 I want Teddy</button>
+      </div>
+      <div class="form-success" id="formSuccess">You're on the list. Teddy can't wait to meet you. 🧸</div>
+    </div>
+  </div>
+</section>
+<div class="wave"><svg viewBox="0 0 1440 55" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 C360,55 1080,0 1440,55 L1440,0 L0,0 Z" fill="#faf7f2"/><path d="M0,0 C360,55 1080,0 1440,55 L1440,55 L0,55 Z" fill="#f2ebe0"/></svg></div>
+<section class="what-section">
+  <div class="what-inner">
+    <div class="reveal">
+      <div class="section-tag">What is Teddy?</div>
+      <h2 class="what-title">A companion that<br/><em>actually shows up.</em></h2>
+      <div class="what-paras">
+        <p>Feeling overwhelmed? Stressed about work, school, or life in general?</p>
+        <p>Most wellness apps wait for you to come to them. <strong>Teddy is different.</strong></p>
+        <p>Teddy checks in on you. Remembers how you've been feeling. Notices your patterns. And shows up — even on the days you forget to ask for help.</p>
+        <p><strong>No judgment. No pressure. Just a conversation.</strong></p>
+      </div>
+      <div class="feature-pills">
+        <div class="pill">💬 Checks in daily</div>
+        <div class="pill">🧠 Remembers you</div>
+        <div class="pill">📈 Notices patterns</div>
+        <div class="pill">🤫 No judgment</div>
+      </div>
+    </div>
+    <div class="chat-mockup reveal">
+      <div class="chat-header">
+        <div class="chat-avatar">🧸</div>
+        <div><div class="chat-name">Teddy</div><div class="chat-status">Online — here for you</div></div>
+      </div>
+      <div class="chat-msgs">
+        <div class="msg teddy">Hey 👋 How are you feeling today? You seemed a bit off yesterday.</div>
+        <div class="msg-time">Teddy · 9:02 AM</div>
+        <div class="msg user">Honestly? Still stressed. Work has been a lot lately.</div>
+        <div class="msg-time r">You · 9:04 AM</div>
+        <div class="msg teddy">That makes sense. You've mentioned work pressure three times this week. Want to talk it through, or just vent? Both are okay. 💛</div>
+        <div class="msg-time">Teddy · 9:04 AM</div>
+        <div class="typing"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background:var(--warm);"><svg viewBox="0 0 1440 55" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,55 C480,0 960,55 1440,0 L1440,55 L0,55 Z" fill="#5c4a2a"/></svg></div>
+<section class="closing">
+  <div class="closing-inner reveal">
+    <span class="closing-bear">🧸</span>
+    <h2 class="closing-title">Your mental wellness deserves more than an app you open once and forget.<br/><em>Teddy remembers you.</em></h2>
+    <p class="closing-sub">Be among the first to meet Teddy. No spam. No pressure.<br/>Just a warm place waiting for you when you need it.</p>
+    <a href="#waitlist" class="closing-btn">🧸 &nbsp; Join the Waitlist</a>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">🧸 Teddy</div>
+  <div class="footer-note">© 2025 Teddy. Built with care for your wellbeing.</div>
+  <div class="footer-note">Questions? <a href="mailto:joshuatobore29@gmail.com">joshuatobore29@gmail.com</a></div>
+</footer>
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function handleWaitlist(){
+  const input=document.getElementById('emailInput');
+  const success=document.getElementById('formSuccess');
+  const email=input.value.trim();
+  if(!email||!email.includes('@')){
+    input.style.borderColor='#c0392b';
+    input.style.boxShadow='0 0 0 3px rgba(192,57,43,.12)';
+    input.focus();
+    setTimeout(()=>{input.style.borderColor='';input.style.boxShadow='';},1800);
+    return;
+  }
+  const subject=encodeURIComponent('Teddy Waitlist Signup');
+  const body=encodeURIComponent('New waitlist signup: '+email);
+  window.open('mailto:joshuatobore29@gmail.com?subject='+subject+'&body='+body);
+  input.closest('.form-row').style.display='none';
+  success.style.display='block';
+}
+document.getElementById('emailInput').addEventListener('keydown',e=>{if(e.key==='Enter')handleWaitlist();});
+</script>
+</body>
+</html>
